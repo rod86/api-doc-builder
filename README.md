@@ -7,6 +7,12 @@ A tool to build api documentation.
 npm install
 ```
 
+## JSON server API
+```
+cp db.example.json db.json
+npm run api
+```
+
 ### Compiles and hot-reloads for development
 ```
 npm run serve
