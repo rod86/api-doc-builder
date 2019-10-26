@@ -29,13 +29,8 @@
 </template>
 
 <script>
-import FormValidationMixin from './../../global/FormValidationMixin';
-
 export default {
     name: 'ResourceHeaderField',
-    mixins: [
-        FormValidationMixin
-    ],
     props: {
         index: {
             type: String,

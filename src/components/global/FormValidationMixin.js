@@ -23,12 +23,6 @@ export default {
         validationRules(field) {
              return this.validation[field] || {};
         },
-        hasError(field) {
-             console.log(`${field} has error`);
-        },
-        getError(field) {
-             console.log(`${field} error message`);
-        },
         onValidationFail() {
             this.notifyError('Form data is invalid.');
         },
