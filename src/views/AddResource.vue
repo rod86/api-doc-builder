@@ -5,7 +5,9 @@
             <ResourceForm 
                 :formData="resource" 
                 :processing="isProcessing"
-                @submit-resource="submit" />
+                @submit-resource="submit"
+                @add-header="addResourceHeaderItem(resource.headers)"
+                @remove-header="removeHeader" />
         </template>
     </Layout>
 </template>
@@ -14,6 +16,7 @@
 import ApiDocBuilderClient from '../lib/ApiDocBuilderClient';
 import NotificationMixin from '../components/global/NotificationMixin';
 import ResourceForm from '../components/resources/ResourceForm';
+import ResourceHeaderFieldMixin from '../components/forms/ResourceHeaderField/ResourceHeaderFieldMixin';
 
 export default {
     name: 'AddResource',
@@ -21,7 +24,8 @@ export default {
         ResourceForm
     },
     mixins: [
-        NotificationMixin
+        NotificationMixin,
+        ResourceHeaderFieldMixin
     ],
     data: () => {
         return {
@@ -31,7 +35,7 @@ export default {
                 description: '',
                 method: 'GET',
                 url: '',
-                headers: {},
+                headers: [],
                 query_parameters: {},
                 request_type: 'form-data',
                 request_parameters: {},
@@ -50,6 +54,9 @@ export default {
                 })
                 .catch(() => this.notifyError('Error creating resource.'))
                 .finally(() => this.isProcessing = false );
+        },
+        removeHeader(index) {
+            this.resource.headers = this.removeResourceHeaderItem(this.resource.headers, index);
         }
     }
 }

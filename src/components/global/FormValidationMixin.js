@@ -41,4 +41,4 @@ export default {
             return this.hasOwnProperty('validation') && Object.keys(this.validation).length > 0;
         }
     }
-}
+};

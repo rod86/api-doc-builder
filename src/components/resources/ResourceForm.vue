@@ -48,6 +48,19 @@
                 </b-input-group>
             </b-form-group>
 
+            <FieldRepeater
+                title="Headers" 
+                :items="formData.headers || []"
+                @add-item="$emit('add-header')">
+                <template v-slot:field-repeater-item="{ item }">
+                    <ResourceHeaderField
+                        :index="item.index.toString()"
+                        :value="formData.headers[item.index]"
+                        @remove-header="$emit('remove-header', item.index)"
+                        />
+                </template>
+            </FieldRepeater>
+
             <b-button type="submit" variant="primary" :disabled="processing">
                 <b-spinner small v-if="processing" />
                 Save
@@ -58,9 +71,13 @@
 
 <script>
 import FormValidationMixin from '../global/FormValidationMixin';
+import ResourceHeaderField from '../forms/ResourceHeaderField/ResourceHeaderField';
 
 export default {
     name: 'ResourceForm',
+    components: {
+        ResourceHeaderField
+    },
     mixins: [FormValidationMixin],
     props: {
         formData: {
