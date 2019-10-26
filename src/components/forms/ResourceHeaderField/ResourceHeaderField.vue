@@ -21,8 +21,8 @@
             </b-form-group>
         </b-col>
         <b-col cols="2">
-            <b-button variant="danger" @click="$emit('remove-header')">
-                <font-awesome-icon icon="times" />
+            <b-button variant="link" @click="$emit('remove-header')">
+                <font-awesome-icon icon="times" class="text-danger" size="lg" />
             </b-button>
         </b-col>
     </b-row>

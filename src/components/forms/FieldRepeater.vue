@@ -15,7 +15,7 @@
             </b-list-group-item>
         </b-list-group>
         <template v-slot:footer>
-            <b-button variant="primary" size="sm" @click="$emit('add-item')" class="px-4">
+            <b-button variant="outline-primary" size="sm" @click="$emit('add-item')" class="px-4">
                 Add
             </b-button>
         </template>
