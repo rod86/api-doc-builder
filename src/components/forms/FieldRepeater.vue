@@ -1,6 +1,5 @@
 <template>
-    <b-card 
-        header="Default" 
+    <b-card
         header-class="py-2" 
         footer-class="py-2" 
         body-class="p-0"
