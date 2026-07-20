@@ -7,9 +7,9 @@ A tool to build api documentation.
 
 ## Project setup
 
-- Enable node version with NVM.
+- Install and enable node version with NVM.
 ```
-nvm use
+nvm install && nvm use
 ```
 
 - Install dependencies
